@@ -1,0 +1,4701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B097MMMWRL - 评论深度洞察</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+/* ============================================
+   DASHBOARD BASE CSS — Layout & Structure
+   所有颜色/字体/阴影由 theme.css 通过 CSS 变量提供
+   此文件只负责布局、间距、尺寸、动画
+   ============================================ */
+
+/* --- Reset --- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    text-wrap: pretty;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* --- Container --- */
+.container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 var(--sp-xl);
+    position: relative;
+    z-index: 1;
+}
+
+
+/* ============================================
+   HEADER — Editorial masthead
+   ============================================ */
+.header {
+    padding: var(--sp-3xl) 0 var(--sp-2xl);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--sp-2xl);
+    position: relative;
+}
+
+.header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-lg);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+}
+
+.header-meta-item {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+}
+
+.header-meta-item::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    opacity: 0.6;
+}
+
+.header-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: var(--sp-md);
+    color: var(--text);
+    text-wrap: balance;
+}
+
+.header-subtitle {
+    font-size: 1rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    max-width: 640px;
+}
+
+
+/* ============================================
+   SECTION SHARED
+   ============================================ */
+.section {
+    margin-bottom: var(--sp-3xl);
+}
+
+.section-header {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-xl);
+    padding-bottom: var(--sp-md);
+    border-bottom: 1px solid var(--border);
+}
+
+.section-number {
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 400;
+    color: var(--gold);
+    opacity: 0.2;
+    line-height: 1;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: var(--sp-xs);
+}
+
+
+/* ============================================
+   KPI STRIP — 4 summary cards
+   ============================================ */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: var(--sp-3xl);
+}
+
+.kpi-card {
+    background: var(--surface);
+    padding: var(--sp-lg) var(--sp-xl);
+    position: relative;
+}
+
+.kpi-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin-bottom: var(--sp-sm);
+}
+
+.kpi-value {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.kpi-unit {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--text-dim);
+    margin-left: 2px;
+}
+
+
+/* ============================================
+   EDITORIAL HERO — Judgement + Tension
+   ============================================ */
+.editorial-hero {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-2xl);
+}
+
+.judgement-panel {
+    border-radius: 10px;
+    padding: var(--sp-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.kicker {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--sp-md);
+}
+
+.judgement-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+    line-height: 1.08;
+    font-weight: 700;
+    max-width: 860px;
+    color: var(--text);
+    margin-bottom: var(--sp-lg);
+}
+
+.judgement-detail {
+    max-width: 780px;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.tension-panel {
+    background: var(--surface);
+    border-radius: 10px;
+    padding: var(--sp-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tension-title {
+    font-family: var(--font-display);
+    color: var(--text);
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin-bottom: var(--sp-md);
+}
+
+.tension-text {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.75;
+}
+
+.tension-metrics {
+    margin-top: auto;
+    padding-top: var(--sp-lg);
+}
+
+.tension-metric {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--sp-sm) 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.tension-metric:last-child { border-bottom: none; }
+
+.tension-metric span {
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+.tension-metric strong {
+    font-family: var(--font-mono);
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+
+/* ============================================
+   QUADRANT GRID — Asymmetric 2x2
+   ============================================ */
+.quadrant-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: auto auto;
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-2xl);
+}
+
+.quadrant-card {
+    border-radius: 8px;
+    padding: var(--sp-lg) var(--sp-xl);
+    min-height: 180px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.quadrant-card:hover {
+    border-color: var(--border-bright);
+}
+
+.quadrant-card[data-accent="gold"] { border-top: 2px solid var(--gold); }
+.quadrant-card[data-accent="green"] { border-top: 2px solid var(--green); }
+.quadrant-card[data-accent="red"] { border-top: 2px solid var(--red); }
+.quadrant-card[data-accent="blue"] { border-top: 2px solid var(--blue); }
+
+.quadrant-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: var(--sp-xs);
+}
+
+.quadrant-card[data-accent="gold"] .quadrant-eyebrow { color: var(--gold); }
+.quadrant-card[data-accent="green"] .quadrant-eyebrow { color: var(--green); }
+.quadrant-card[data-accent="red"] .quadrant-eyebrow { color: var(--red); }
+.quadrant-card[data-accent="blue"] .quadrant-eyebrow { color: var(--blue); }
+
+.quadrant-title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-sm);
+}
+
+.quadrant-text {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+
+/* ============================================
+   SENTIMENT BARS
+   ============================================ */
+.sentiment-chart {
+    border-radius: 10px;
+    padding: var(--sp-xl);
+}
+
+.sentiment-bars {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+}
+
+.sentiment-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-lg);
+}
+
+.sentiment-label {
+    min-width: 90px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    text-align: right;
+}
+
+.sentiment-track {
+    flex: 1;
+    height: 28px;
+    background: var(--surface-recessed);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.sentiment-fill {
+    height: 100%;
+    background: var(--sentiment-color);
+    border-radius: 4px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.sentiment-value {
+    min-width: 90px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+   CHART MATRIX
+   ============================================ */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: var(--sp-lg);
+}
+
+.chart-card {
+    border-radius: 10px;
+    padding: var(--sp-xl);
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: var(--sp-md);
+    text-align: center;
+}
+
+.chart-frame {
+    position: relative;
+    flex: 1;
+    min-height: 260px;
+}
+
+
+/* ============================================
+   BRAND MOAT / VULNERABILITY
+   ============================================ */
+.strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-xl);
+}
+
+.strategy-column {
+    border-radius: 10px;
+    padding: var(--sp-xl);
+}
+
+.strategy-column.moat {
+    border-top: 3px solid var(--gold);
+}
+
+.strategy-column.risk {
+    border-top: 3px solid var(--red);
+}
+
+.strategy-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-lg);
+}
+
+.strategy-item {
+    padding: var(--sp-lg);
+    border-radius: 8px;
+    background: var(--surface-alt, rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border);
+    margin-bottom: var(--sp-md);
+    transition: border-color 0.2s ease;
+}
+
+.strategy-item:last-child { margin-bottom: 0; }
+
+.strategy-item:hover { border-color: var(--border-bright); }
+
+.strategy-item h4 {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: var(--sp-xs);
+}
+
+.strategy-column.moat .strategy-item h4 { color: var(--gold); }
+.strategy-column.risk .strategy-item h4 { color: var(--red); }
+
+.strategy-item p {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+.strategy-metric {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--blue);
+    margin-top: var(--sp-sm);
+}
+
+
+/* ============================================
+   VOC CARDS
+   ============================================ */
+.voc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-lg);
+}
+
+.voc-card {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.voc-card.negative { border: 1px solid var(--border-danger, rgba(201, 68, 68, 0.2)); }
+.voc-card.positive { border: 1px solid var(--border-accent, var(--border)); }
+.voc-card.mixed { border: 1px solid var(--border); }
+
+.voc-main { padding: var(--sp-lg); }
+
+.voc-header {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-sm);
+}
+
+.voc-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.voc-status {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    white-space: nowrap;
+}
+
+.voc-need {
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    margin-bottom: var(--sp-md);
+}
+
+.voc-quote {
+    color: var(--text);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    font-style: italic;
+    padding-left: var(--sp-md);
+    border-left: 2px solid var(--gold);
+}
+
+.voc-analysis {
+    padding: var(--sp-md) var(--sp-lg);
+    background: var(--surface-inset, rgba(0, 0, 0, 0.3));
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+
+/* ============================================
+   IMPROVEMENTS
+   ============================================ */
+.improvements-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-xl);
+    margin-bottom: var(--sp-xl);
+}
+
+.improvement-group { min-width: 0; }
+
+.improvement-group-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: var(--sp-md);
+    padding-bottom: var(--sp-sm);
+    border-bottom: 1px solid var(--border-accent, var(--border));
+}
+
+.improvement-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-md);
+    padding: var(--sp-md);
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: var(--sp-sm);
+    transition: border-color 0.2s ease;
+}
+
+.improvement-item:hover { border-color: var(--border-bright); }
+
+.priority-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.priority-badge.p0 { background: var(--red-bg); color: var(--priority-p0); border: 1px solid var(--border-p0, rgba(201,68,68,0.25)); }
+.priority-badge.p1 { background: var(--gold-dim); color: var(--priority-p1); border: 1px solid var(--border-p1, rgba(212,167,58,0.25)); }
+.priority-badge.p2 { background: var(--blue-bg); color: var(--priority-p2); border: 1px solid var(--border-p2, rgba(106,155,199,0.25)); }
+
+.improvement-content { flex: 1; }
+
+.improvement-title {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: var(--sp-xs);
+}
+
+.improvement-desc {
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    line-height: 1.6;
+}
+
+
+/* --- Action Table --- */
+.subsection-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-lg);
+    padding-bottom: var(--sp-sm);
+    border-bottom: 1px solid var(--border);
+}
+
+.action-table-wrapper {
+    overflow-x: auto;
+    margin-bottom: var(--sp-xl);
+    border-radius: 8px;
+}
+
+.action-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.action-table thead th {
+    background: var(--surface-hero);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-align: left;
+    padding: var(--sp-md) var(--sp-lg);
+    border-bottom: 2px solid var(--border-accent, var(--border));
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+}
+
+.action-table tbody td {
+    padding: var(--sp-md) var(--sp-lg);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+}
+
+.action-table tbody tr { background: var(--surface); }
+.action-table tbody tr:nth-child(even) { background: var(--surface-elevated); }
+.action-table tbody tr:hover { background: var(--surface-hero); }
+
+.action-table .col-action { min-width: 250px; }
+.action-table .col-impact { min-width: 100px; }
+.action-table .col-source { min-width: 80px; }
+
+
+/* --- Quick Wins --- */
+.quick-wins-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--sp-md);
+}
+
+.quick-win-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: var(--sp-lg);
+    transition: border-color 0.3s ease;
+}
+
+.quick-win-card:hover { border-color: var(--border-bright); }
+
+.quick-win-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-sm);
+}
+
+.quick-win-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.65;
+}
+
+
+/* ============================================
+   OPPORTUNITIES
+   ============================================ */
+.opportunities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: var(--sp-md);
+}
+
+.opportunity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--sp-lg);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-1px);
+    border-color: var(--border-bright);
+}
+
+.opportunity-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--blue);
+}
+
+.opportunity-card-title,
+.selling-card-title,
+.pain-card-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-sm);
+}
+
+.opportunity-card-finding,
+.selling-card-finding,
+.pain-card-finding {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: var(--sp-sm);
+}
+
+.opportunity-card-data,
+.selling-card-data,
+.pain-card-data {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--blue);
+    margin-bottom: var(--sp-md);
+}
+
+.user-quote {
+    border-left: 2px solid var(--gold);
+    padding-left: var(--sp-md);
+    margin-top: var(--sp-sm);
+    color: var(--text-dim);
+    font-style: italic;
+    font-size: 0.88rem;
+    line-height: 1.65;
+}
+
+
+/* ============================================
+   VALUE / PAIN GRID
+   ============================================ */
+.value-pain-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-xl);
+}
+
+.value-pain-column-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-lg);
+    padding-bottom: var(--sp-sm);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--sp-sm);
+}
+
+.icon-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+}
+
+.selling-card, .pain-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--sp-lg);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.selling-card:hover, .pain-card:hover { border-color: var(--border-bright); }
+
+.selling-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--green);
+}
+
+.pain-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--pain-severity-color, var(--text-muted));
+}
+
+.pain-card.severity-critical::before { background: var(--red); }
+.pain-card.severity-major::before { background: var(--orange); }
+.pain-card.severity-minor::before { background: var(--text-muted); }
+
+.severity-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: var(--sp-sm);
+}
+
+.severity-badge.critical { background: var(--red-bg); color: var(--red); border: 1px solid var(--border-p0, rgba(201,68,68,0.25)); }
+.severity-badge.major { background: var(--gold-dim); color: var(--orange); border: 1px solid var(--border-p1, rgba(212,167,58,0.25)); }
+.severity-badge.minor { background: var(--surface-badge-muted, rgba(107,101,96,0.12)); color: var(--text-muted); border: 1px solid var(--border-muted, rgba(107,101,96,0.2)); }
+
+
+/* ============================================
+   USER STORIES
+   ============================================ */
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: var(--sp-lg);
+}
+
+.story-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.story-card:hover { border-color: var(--border-bright); }
+
+.story-sentiment-bar { height: 3px; width: 100%; }
+.story-sentiment-bar.positive { background: var(--green); }
+.story-sentiment-bar.negative { background: var(--red); }
+.story-sentiment-bar.mixed { background: var(--blue); }
+
+.story-content { padding: var(--sp-lg); }
+
+.story-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-xs);
+}
+
+.story-profile {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--gold);
+    margin-bottom: var(--sp-md);
+}
+
+.story-need {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: var(--sp-md);
+}
+
+.story-quotes { display: flex; flex-direction: column; gap: var(--sp-sm); }
+
+.story-quote {
+    border-left: 2px solid var(--border-accent-soft, rgba(212, 167, 58, 0.35));
+    padding-left: var(--sp-md);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    font-style: italic;
+    line-height: 1.65;
+}
+
+
+/* ============================================
+   GOLDEN SAMPLES
+   ============================================ */
+.samples-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-md);
+}
+
+.sample-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sample-header {
+    padding: var(--sp-md) var(--sp-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    background: var(--surface-hover-subtle, rgba(255, 255, 255, 0.01));
+    transition: background 0.2s ease;
+}
+
+.sample-header:hover { background: var(--surface-hover, rgba(255, 255, 255, 0.03)); }
+
+.sample-sentiment {
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.sample-sentiment.strong-positive { background: var(--green-bg); color: var(--sentiment-strong-positive); }
+.sample-sentiment.positive { background: var(--green-bg); color: var(--sentiment-positive); }
+.sample-sentiment.neutral { background: var(--surface-badge-muted, rgba(138,130,120,0.12)); color: var(--sentiment-neutral); }
+.sample-sentiment.negative { background: var(--red-bg); color: var(--sentiment-negative); }
+.sample-sentiment.strong-negative { background: var(--red-bg); color: var(--sentiment-strong-negative); }
+
+.sample-rating { display: flex; gap: 2px; color: var(--gold); }
+
+.sample-body {
+    padding: 0 var(--sp-lg);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.sample-card.expanded .sample-body {
+    padding: var(--sp-md) var(--sp-lg) var(--sp-lg);
+    max-height: 500px;
+}
+
+.sample-text {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    line-height: 1.75;
+    margin-bottom: var(--sp-md);
+}
+
+.sample-tags { display: flex; flex-wrap: wrap; gap: var(--sp-xs); }
+
+.sample-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 3px 8px;
+    background: var(--blue-bg);
+    border: 1px solid var(--border-p2, rgba(106,155,199,0.2));
+    border-radius: 10px;
+    color: var(--blue);
+}
+
+
+/* ============================================
+   INSIGHT CARDS
+   ============================================ */
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--sp-md);
+    margin-bottom: var(--sp-xl);
+}
+
+.insight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: var(--sp-lg);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.insight-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-1px);
+}
+
+.insight-card-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    color: var(--gold);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: var(--sp-md);
+    border: 1px solid var(--border-accent, var(--border));
+}
+
+.insight-card-title {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: var(--sp-xs);
+}
+
+.insight-card-desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+}
+
+/* Positioning block */
+.positioning-block {
+    background: var(--surface-hero);
+    border: 1px solid var(--border-accent, var(--border));
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: var(--sp-lg) var(--sp-xl);
+}
+
+.positioning-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: var(--sp-sm);
+}
+
+.positioning-text {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+
+/* ============================================
+   PERSONAS
+   ============================================ */
+.personas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--sp-lg);
+}
+
+.persona-card {
+    border-radius: 8px;
+    padding: var(--sp-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.persona-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--sp-md);
+}
+
+.persona-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.persona-count {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--gold);
+    padding: 4px 8px;
+    background: var(--gold-dim);
+    border-radius: 3px;
+}
+
+.segment-need, .story-need, .positioning-text {
+    white-space: normal;
+}
+
+.persona-tags { display: flex; flex-wrap: wrap; gap: var(--sp-sm); }
+
+.persona-tag {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    background: var(--surface-alt, rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text-dim);
+}
+
+.persona-tag-value { color: var(--text); font-weight: 500; }
+
+
+/* ============================================
+   DEEP CONTENT (Remaining chapters)
+   ============================================ */
+.deep-content {
+    font-family: var(--font-body);
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.deep-content h1 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: var(--sp-xl);
+    margin-bottom: var(--sp-lg);
+    padding-bottom: var(--sp-sm);
+    border-bottom: 1px solid var(--border);
+}
+
+.deep-content h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: var(--sp-xl);
+    margin-bottom: var(--sp-md);
+}
+
+.deep-content h3 {
+    font-size: 1.06rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-top: var(--sp-lg);
+    margin-bottom: var(--sp-sm);
+}
+
+.deep-content p { margin-bottom: var(--sp-md); }
+.deep-content ul, .deep-content ol { margin-left: var(--sp-lg); margin-bottom: var(--sp-md); }
+.deep-content li { margin-bottom: var(--sp-sm); }
+
+.deep-content blockquote {
+    border-left: 2px solid var(--gold);
+    padding-left: var(--sp-md);
+    margin: var(--sp-md) 0;
+    color: var(--text);
+    font-style: italic;
+}
+
+.deep-content code {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    background: var(--surface-recessed);
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.deep-content strong { color: var(--text); }
+
+.deep-content pre {
+    background: var(--surface-recessed);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: var(--sp-md);
+    overflow-x: auto;
+    margin: var(--sp-md) 0;
+}
+
+.deep-content pre code { background: none; padding: 0; }
+.deep-content pre code.language-mermaid, pre code.language-mermaid { display: none; }
+
+/* Data tables inside deep content */
+.deep-content table, .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--sp-lg) 0;
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.deep-content table thead th, .data-table thead th {
+    background: var(--surface-hero);
+    color: var(--gold);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-align: left;
+    padding: var(--sp-sm) var(--sp-md);
+    border-bottom: 2px solid var(--border-accent, var(--border));
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.deep-content table tbody td, .data-table tbody td {
+    padding: var(--sp-sm) var(--sp-md);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+}
+
+.deep-content table tbody tr:nth-child(even), .data-table tbody tr:nth-child(even) {
+    background: var(--surface-alt, rgba(255, 255, 255, 0.01));
+}
+
+.deep-content table tbody tr:hover, .data-table tbody tr:hover {
+    background: var(--surface-elevated);
+}
+
+
+/* ============================================
+   COLLAPSIBLE
+   ============================================ */
+.collapsible-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.collapsible-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--sp-lg) var(--sp-xl);
+    cursor: pointer;
+    background: var(--surface-hover-subtle, rgba(255, 255, 255, 0.01));
+    transition: background 0.2s ease;
+    user-select: none;
+}
+
+.collapsible-header:hover { background: var(--surface-hover, rgba(255, 255, 255, 0.03)); }
+
+.collapsible-header-text {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.collapsible-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--surface-alt, rgba(255, 255, 255, 0.04));
+    color: var(--text-dim);
+    transition: transform 0.3s ease;
+    font-size: 0.72rem;
+}
+
+.collapsible-section.expanded .collapsible-arrow { transform: rotate(180deg); }
+
+.collapsible-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+}
+
+.collapsible-section.expanded .collapsible-body { max-height: 8000px; }
+
+.collapsible-body-inner { padding: 0 var(--sp-xl) var(--sp-xl); }
+
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+    margin-top: var(--sp-3xl);
+    padding: var(--sp-xl) 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+}
+
+.footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--gold);
+    margin-bottom: var(--sp-sm);
+}
+
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.kpi-card,
+.quadrant-card,
+.insight-card,
+.strategy-item,
+.voc-card,
+.story-card,
+.opportunity-card,
+.quick-win-card,
+.improvement-item {
+    animation: fadeUp 0.45s ease-out both;
+    animation-delay: calc(var(--i, 0) * 0.06s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1024px) {
+    .editorial-hero { grid-template-columns: 1fr; }
+    .strategy-grid { grid-template-columns: 1fr; }
+    .value-pain-grid { grid-template-columns: 1fr; }
+    .quadrant-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+    .container { padding: 0 var(--sp-md); }
+
+    .header { padding: var(--sp-xl) 0; }
+    .header-title { font-size: 1.6rem; }
+
+    .section-header { flex-direction: column; gap: var(--sp-sm); }
+    .section-number { font-size: 2rem; }
+
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+
+    .personas-grid,
+    .insights-grid,
+    .charts-grid,
+    .quadrant-grid,
+    .voc-grid,
+    .improvements-groups,
+    .quick-wins-grid,
+    .opportunities-grid,
+    .stories-grid { grid-template-columns: 1fr; }
+
+    .improvements-groups { gap: var(--sp-lg); }
+
+    .sentiment-label { min-width: 70px; font-size: 0.75rem; }
+    .action-table-wrapper { font-size: 0.8rem; }
+    .action-table thead th, .action-table tbody td { padding: var(--sp-sm) var(--sp-md); }
+}
+
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.mb-sm { margin-bottom: var(--sp-sm); }
+.mb-md { margin-bottom: var(--sp-md); }
+.mb-lg { margin-bottom: var(--sp-lg); }
+.mb-xl { margin-bottom: var(--sp-xl); }
+
+/* ============================================
+   PREMIUM GOLD v3 — Editorial Dark Theme
+   Anti-AI Slop · Playfair Display · Warm Black-Gold
+   ============================================ */
+
+:root {
+    /* --- Typography --- */
+    --font-display: 'Playfair Display', 'Georgia', 'Noto Serif SC', serif;
+    --font-body: 'Source Sans 3', 'Segoe UI', 'Noto Sans SC', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SF Mono', 'Consolas', monospace;
+
+    /* --- Surfaces (warm black, not GitHub blue-black) --- */
+    --bg: #070707;
+    --surface: #111111;
+    --surface-hero: #15130f;
+    --surface-elevated: #1a1816;
+    --surface-recessed: #0c0b0a;
+
+    /* --- Borders --- */
+    --border: rgba(255, 255, 255, 0.06);
+    --border-bright: rgba(255, 255, 255, 0.12);
+    --border-accent: rgba(212, 167, 58, 0.22);
+    --border-accent-soft: rgba(212, 167, 58, 0.35);
+    --border-danger: rgba(201, 68, 68, 0.2);
+    --border-p0: rgba(201, 68, 68, 0.25);
+    --border-p1: rgba(212, 167, 58, 0.25);
+    --border-p2: rgba(106, 155, 199, 0.2);
+    --border-muted: rgba(107, 101, 96, 0.2);
+
+    /* --- Text --- */
+    --text: #ece5d8;
+    --text-dim: #9a9186;
+    --text-muted: #6b6560;
+
+    /* --- Accent: Gold --- */
+    --gold: #d4a73a;
+    --gold-bright: #f0c850;
+    --gold-dim: rgba(212, 167, 58, 0.07);
+    --gold-text: linear-gradient(135deg, #d4a73a 0%, #f0c850 50%, #d4a73a 100%);
+
+    /* --- Semantic --- */
+    --green: #5f9a4e;
+    --green-bg: rgba(95, 154, 78, 0.10);
+    --red: #c94444;
+    --red-bg: rgba(201, 68, 68, 0.10);
+    --blue: #6a9bc7;
+    --blue-bg: rgba(106, 155, 199, 0.10);
+    --orange: #c4883a;
+
+    /* --- Sentiment --- */
+    --sentiment-strong-positive: #5f9a4e;
+    --sentiment-positive: #7fb86e;
+    --sentiment-neutral: #8a8278;
+    --sentiment-negative: #c94444;
+    --sentiment-strong-negative: #a33030;
+
+    /* --- Priority --- */
+    --priority-p0: #c94444;
+    --priority-p1: #d4a73a;
+    --priority-p2: #6a9bc7;
+
+    /* --- Spacing --- */
+    --sp-xs: 0.25rem;
+    --sp-sm: 0.5rem;
+    --sp-md: 1rem;
+    --sp-lg: 1.5rem;
+    --sp-xl: 2rem;
+    --sp-2xl: 3rem;
+    --sp-3xl: 4rem;
+
+    /* --- Theme-specific helpers --- */
+    --surface-alt: rgba(255, 255, 255, 0.02);
+    --surface-inset: rgba(0, 0, 0, 0.3);
+    --surface-hover-subtle: rgba(255, 255, 255, 0.01);
+    --surface-hover: rgba(255, 255, 255, 0.03);
+    --surface-badge-muted: rgba(107, 101, 96, 0.12);
+}
+
+/* ============================================
+   4-LAYER DEPTH SYSTEM
+   ============================================ */
+.depth-hero {
+    background: linear-gradient(145deg, rgba(212, 167, 58, 0.08) 0%, var(--surface) 55%);
+    border: 1px solid var(--border-accent);
+    box-shadow:
+        0 4px 32px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(212, 167, 58, 0.06);
+}
+
+.depth-elevated {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+.depth-default {
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.depth-recessed {
+    background: var(--surface-recessed);
+    border: 1px solid var(--border);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================
+   AMBIENT — Subtle warm grain texture
+   ============================================ */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(212, 167, 58, 0.025) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 80%, rgba(212, 167, 58, 0.015) 0%, transparent 45%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   HEADER — Gold accent decorations
+   ============================================ */
+.header {
+    border-bottom-color: var(--border-accent);
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 80px;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* ============================================
+   KPI STRIP — First card gold highlight
+   ============================================ */
+.kpi-card:first-child {
+    background: var(--surface-hero);
+}
+
+.kpi-card:first-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* ============================================
+   JUDGEMENT PANEL — Circular gold decoration
+   ============================================ */
+.judgement-panel::after {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(212, 167, 58, 0.12);
+    border-radius: 50%;
+    transform: rotate(15deg);
+    pointer-events: none;
+}
+
+/* ============================================
+   SENTIMENT FILL — Subtle highlight overlay
+   ============================================ */
+.sentiment-fill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.08), transparent 50%);
+}
+
+/* ============================================
+   PERSONA CARD — Gold radial decoration
+   ============================================ */
+.persona-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at corner, var(--gold) 0%, transparent 70%);
+    opacity: 0.06;
+}
+
+    </style>
+<script>
+window.__ANALYSIS_DATA__ = {
+  "meta": {
+    "template": "premium-gold",
+    "asin": "B097MMMWRL",
+    "analysis_date": ""
+  },
+  "charts": [
+    {
+      "chart_type": "donut",
+      "title": "情感分布",
+      "data": {
+        "labels": [
+          "强烈推荐",
+          "推荐",
+          "中立",
+          "不推荐",
+          "强烈不推荐"
+        ],
+        "values": [
+          30,
+          33,
+          2,
+          4,
+          8
+        ]
+      },
+      "config": {
+        "colors": [
+          "#3fb950",
+          "#7ee787",
+          "#8b949e",
+          "#ff7b72",
+          "#da3633"
+        ],
+        "cutout": "60%"
+      }
+    },
+    {
+      "chart_type": "pie",
+      "title": "用户画像分布",
+      "data": {
+        "labels": [
+          "家用 + 不明",
+          "家用 + 女性"
+        ],
+        "values": [
+          72,
+          5
+        ]
+      },
+      "config": {
+        "colors": [
+          "#d29922",
+          "#79c0ff"
+        ]
+      }
+    },
+    {
+      "chart_type": "bar",
+      "title": "使用场景分布",
+      "data": {
+        "labels": [
+          "家用"
+        ],
+        "values": [
+          77
+        ]
+      },
+      "config": {
+        "colors": [
+          "#d29922"
+        ],
+        "xAxisLabel": "场景",
+        "yAxisLabel": "评论数"
+      }
+    },
+    {
+      "chart_type": "bar",
+      "title": "功能满意度分布",
+      "data": {
+        "labels": [
+          "超出预期",
+          "符合预期",
+          "低于预期"
+        ],
+        "values": [
+          39,
+          24,
+          14
+        ]
+      },
+      "config": {
+        "colors": [
+          "#d29922",
+          "#79c0ff",
+          "#7ee787"
+        ],
+        "horizontal": true,
+        "xAxisLabel": "评论数",
+        "yAxisLabel": "满意度"
+      }
+    },
+    {
+      "chart_type": "heatmap",
+      "title": "功能 x 满意度 热力图",
+      "data": {
+        "xLabels": [
+          "超出预期",
+          "符合预期",
+          "低于预期"
+        ],
+        "yLabels": [
+          "面包烘焙",
+          "烘焙面包",
+          "未提及",
+          "烘焙均匀",
+          "涂层脱落粘附面包",
+          "保持面包皮均匀色泽和松软度/不干燥",
+          "防粘/面包轻松脱模/无需烘焙纸或额外黄油面粉",
+          "易清洁/烘焙效果完美/颜色不褪色/防粘"
+        ],
+        "matrix": [
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ],
+          [
+            50.6,
+            31.2,
+            18.2
+          ]
+        ]
+      },
+      "config": {
+        "gradient": [
+          "#161b22",
+          "#1a3040",
+          "#1f5060",
+          "#2a7a5a",
+          "#7ee787",
+          "#d29922",
+          "#ffa657",
+          "#ff7b72"
+        ],
+        "unit": "%"
+      }
+    },
+    {
+      "chart_type": "sankey",
+      "title": "价格感知 → 情感流向",
+      "data": {
+        "nodes": [
+          "超值",
+          "推荐",
+          "强烈不推荐",
+          "未提及",
+          "强烈推荐",
+          "中立",
+          "偏贵",
+          "不推荐"
+        ],
+        "links": [
+          {
+            "source": "未提及",
+            "target": "强烈推荐",
+            "value": 25
+          },
+          {
+            "source": "未提及",
+            "target": "推荐",
+            "value": 27
+          },
+          {
+            "source": "未提及",
+            "target": "中立",
+            "value": 1
+          },
+          {
+            "source": "未提及",
+            "target": "不推荐",
+            "value": 3
+          },
+          {
+            "source": "未提及",
+            "target": "强烈不推荐",
+            "value": 6
+          },
+          {
+            "source": "超值",
+            "target": "强烈推荐",
+            "value": 3
+          },
+          {
+            "source": "超值",
+            "target": "推荐",
+            "value": 3
+          },
+          {
+            "source": "偏贵",
+            "target": "强烈推荐",
+            "value": 1
+          },
+          {
+            "source": "偏贵",
+            "target": "推荐",
+            "value": 1
+          }
+        ]
+      },
+      "config": {
+        "nodeColors": [
+          "#d29922",
+          "#79c0ff",
+          "#7ee787",
+          "#ff7b72",
+          "#d2a8ff",
+          "#3fb950",
+          "#7ee787",
+          "#8b949e",
+          "#ff7b72",
+          "#da3633"
+        ]
+      }
+    },
+    {
+      "chart_type": "wordcloud",
+      "title": "高频标签词云",
+      "data": {
+        "words": [
+          {
+            "text": "人群_购买角色:自用",
+            "weight": 77
+          },
+          {
+            "text": "场景_使用场景:家用",
+            "weight": 77
+          },
+          {
+            "text": "服务_发货速度:未提及",
+            "weight": 77
+          },
+          {
+            "text": "服务_客服响应:未提及",
+            "weight": 77
+          },
+          {
+            "text": "服务_保修:未提及",
+            "weight": 77
+          },
+          {
+            "text": "体验_舒适度:未提及",
+            "weight": 77
+          },
+          {
+            "text": "人群_职业:不明",
+            "weight": 75
+          },
+          {
+            "text": "服务_包装质量:未提及",
+            "weight": 74
+          },
+          {
+            "text": "人群_性别:不明",
+            "weight": 72
+          },
+          {
+            "text": "服务_退换货:未提及",
+            "weight": 72
+          },
+          {
+            "text": "竞品_竞品对比:无",
+            "weight": 72
+          },
+          {
+            "text": "体验_价格感知:未提及",
+            "weight": 65
+          },
+          {
+            "text": "人群_年龄段:不明",
+            "weight": 59
+          },
+          {
+            "text": "质量_耐用性:未提及",
+            "weight": 57
+          },
+          {
+            "text": "体验_外观设计:未提及",
+            "weight": 55
+          },
+          {
+            "text": "复购_复购意愿:未提及",
+            "weight": 54
+          },
+          {
+            "text": "质量_做工:未提及",
+            "weight": 51
+          },
+          {
+            "text": "质量_材质:未提及",
+            "weight": 49
+          },
+          {
+            "text": "功能_满意度:超出预期",
+            "weight": 39
+          },
+          {
+            "text": "体验_易用性:简单",
+            "weight": 34
+          },
+          {
+            "text": "情感_总体评价:推荐",
+            "weight": 33
+          },
+          {
+            "text": "体验_易用性:未提及",
+            "weight": 32
+          },
+          {
+            "text": "情感_总体评价:强烈推荐",
+            "weight": 30
+          },
+          {
+            "text": "功能_满意度:符合预期",
+            "weight": 24
+          },
+          {
+            "text": "体验_外观设计:满意",
+            "weight": 18
+          },
+          {
+            "text": "功能_满意度:低于预期",
+            "weight": 14
+          },
+          {
+            "text": "质量_做工:精细",
+            "weight": 13
+          },
+          {
+            "text": "质量_材质:优秀",
+            "weight": 13
+          },
+          {
+            "text": "复购_复购意愿:不会",
+            "weight": 12
+          },
+          {
+            "text": "复购_复购意愿:会复购",
+            "weight": 11
+          }
+        ]
+      },
+      "config": {
+        "colors": [
+          "#d29922",
+          "#79c0ff",
+          "#7ee787",
+          "#ff7b72",
+          "#d2a8ff",
+          "#ffa657",
+          "#f778ba",
+          "#a5d6ff"
+        ],
+        "minWeight": 1
+      }
+    }
+  ]
+};
+</script>
+</head>
+<body>
+    <div class="container">
+        <!-- ============================================
+             HEADER
+             ============================================ -->
+        <header class="header">
+            <div class="header-meta">
+                <div class="header-meta-item">ASIN: B097MMMWRL</div>
+                <div class="header-meta-item"></div>
+                <div class="header-meta-item">Amazon Review Analysis</div>
+            </div>
+            <h1 class="header-title">B097MMMWRL<br>评论深度洞察报告</h1>
+            <p class="header-subtitle">
+                共分析 77 条评论，完成 77 条有效打标；正面评价 81.8%，负面风险 15.6%，平均评分 4.3/5
+            </p>
+        </header>
+
+        <!-- ============================================
+             KPI STRIP
+             ============================================ -->
+        <div class="kpi-strip">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Reviews</div>
+                <div class="kpi-value">77<span class="kpi-unit">条</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Positive Rate</div>
+                <div class="kpi-value">81.8<span class="kpi-unit">%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Negative Risk</div>
+                <div class="kpi-value">15.6<span class="kpi-unit">%</span></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Avg Rating</div>
+                <div class="kpi-value">4.3<span class="kpi-unit">/5</span></div>
+            </div>
+        </div>
+
+        
+        <!-- ============================================
+             01 — 洞察总览
+             ============================================ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <div>
+                    <h2 class="section-title">洞察总览</h2>
+                    <p class="section-subtitle">核心判断 · 主要矛盾 · 四象限决策摘要</p>
+                </div>
+            </div>
+
+            <div class="editorial-hero">
+                <div class="judgement-panel depth-hero">
+                    <div class="kicker">Board Judgement</div>
+                    <div class="judgement-title">涂层耐用性是决定用户留存的分水岭</div>
+                    <div class="judgement-detail">18.2% 的用户表示功能低于预期，其中涂层脱落是最主要归因 (N=14)</div>
+                </div>
+                <div class="tension-panel">
+                    <div>
+                        <div class="kicker" style="color: var(--red);">Core Tension</div>
+                        <div class="tension-title">增长不是问题，失控点才是问题</div>
+                        <div class="tension-text">81.8% 正面评价证明产品价值成立，但 15.6% 负面评价集中指向「痛点 #1：不粘涂层脱落」。当前看板的关键不是继续证明好评，而是识别哪一个短板会吞噬增长。</div>
+                    </div>
+                    <div class="tension-metrics">
+                        <div class="tension-metric">
+                            <span>有效样本</span>
+                            <strong>77 / 77</strong>
+                        </div>
+                        <div class="tension-metric">
+                            <span>正面 / 负面</span>
+                            <strong>81.8% / 15.6%</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quadrant-grid">
+                
+                <div class="quadrant-card depth-default" data-accent="gold" style="--i: 0">
+                    <div class="quadrant-eyebrow">Audience</div>
+                    <div class="quadrant-title">核心人群</div>
+                    <div class="quadrant-text">核心人群特征：关键特征：、自用家用，将面包烘焙作为日常家庭饮食的一部分、从传统面包模具或 Dutch Oven 升级而来，追求方形三明治面包；用合理价格获得"傻瓜式"方形吐司烘焙体验</div>
+                </div>
+                
+                <div class="quadrant-card depth-default" data-accent="green" style="--i: 1">
+                    <div class="quadrant-eyebrow">Value</div>
+                    <div class="quadrant-title">价值验证</div>
+                    <div class="quadrant-text">不粘性能是用户满意度的第一驱动力，"出炉倒扣面包自动跳出"是最高频的正向体验描述。；50.6% 用户表示超出预期，其中不粘性能是提及最多的具体功能 (N=39 正面)</div>
+                </div>
+                
+                <div class="quadrant-card depth-default" data-accent="red" style="--i: 2">
+                    <div class="quadrant-eyebrow">Risk</div>
+                    <div class="quadrant-title">失控风险</div>
+                    <div class="quadrant-text">严重性：致命（Critical）；涂层在使用数月至一年内出现脱落/剥落，直接污染面包，是负面评价的最核心归因。</div>
+                </div>
+                
+                <div class="quadrant-card depth-default" data-accent="blue" style="--i: 3">
+                    <div class="quadrant-eyebrow">Move</div>
+                    <div class="quadrant-title">优先动作</div>
+                    <div class="quadrant-text">优先处理已识别的核心短板，再将已验证的优势转化为竞争力。</div>
+                </div>
+                
+            </div>
+
+            
+            <div class="insights-grid">
+                
+                <div class="insight-card" style="--i: 0">
+                    <div class="insight-card-number">1</div>
+                    <div class="insight-card-title">涂层耐用性是决定用户留存的分水岭</div>
+                    <div class="insight-card-desc">18.2% 的用户表示功能低于预期，其中涂层脱落是最主要归因 (N=14)</div>
+                </div>
+                
+                <div class="insight-card" style="--i: 1">
+                    <div class="insight-card-number">2</div>
+                    <div class="insight-card-title">不粘性能 + 带盖方形外观构成核心价值锚点</div>
+                    <div class="insight-card-desc">50.6% 的用户表示超出预期，正面评价高度集中在"完美脱模"和"专业方形外观" (N=39)</div>
+                </div>
+                
+                <div class="insight-card" style="--i: 2">
+                    <div class="insight-card-number">3</div>
+                    <div class="insight-card-title">产品在价格带中具有显著性价比优势</div>
+                    <div class="insight-card-desc">10.4% 的用户主动提及"超值"，与竞品对比时被描述为"under 20 can't beat it" (N=8)</div>
+                </div>
+                
+                <div class="insight-card" style="--i: 3">
+                    <div class="insight-card-number">4</div>
+                    <div class="insight-card-title">负面评价呈现极端化特征</div>
+                    <div class="insight-card-desc">15.6% 的负面评价中 67% 为"强烈不推荐"，情感强度极高，表明失望来自预期严重落空 (N=12)</div>
+                </div>
+                
+                <div class="insight-card" style="--i: 4">
+                    <div class="insight-card-number">5</div>
+                    <div class="insight-card-title">复购意愿两极化：明确会复购 vs 明确不会几乎持平</div>
+                    <div class="insight-card-desc">14.3% 会复购 vs 15.6% 不会，中间沉默大多数（70.1%）的留存取决于涂层寿命 (N=23)</div>
+                </div>
+                
+            </div>
+            
+
+            
+            <div class="positioning-block">
+                <div class="positioning-label">产品定位</div>
+                <div class="positioning-text">一款以"高性价比 + 专业方形吐司成型"为核心卖点的入门级 Pullman 面包模具，在涂层耐用性上面临品控一致性挑战。</div>
+            </div>
+            
+
+            
+            <div class="positioning-block" style="margin-top: var(--sp-md);">
+                <div class="positioning-label">战略方向</div>
+                <div class="positioning-text">当前产品口碑呈"推荐者极度热情、批评者极度失望"的两极格局。短期应优先解决涂层脱落这一致命痛点——它不仅是差评的核心来源，也是阻止沉默大多数转化为复购用户的隐形障碍。中期应强化"不粘性能 + 方形外观"的优势叙事，并在 Listing 中主动管理涂层保养预期。</div>
+            </div>
+            
+        </section>
+        
+
+        <!-- ============================================
+             02 — 情感分布
+             ============================================ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <div>
+                    <h2 class="section-title">情感分布</h2>
+                    <p class="section-subtitle">评论情感倾向分析</p>
+                </div>
+            </div>
+
+            <div class="sentiment-chart depth-elevated">
+                <div class="sentiment-bars">
+                    
+                    
+                    
+                    
+                    <div class="sentiment-bar">
+                        <div class="sentiment-label">强烈推荐</div>
+                        <div class="sentiment-track">
+                            <div class="sentiment-fill" style="width: 39.0%; --sentiment-color: var(--sentiment-strong-positive);"></div>
+                        </div>
+                        <div class="sentiment-value">30 (39.0%)</div>
+                    </div>
+                    
+                    
+                    
+                    <div class="sentiment-bar">
+                        <div class="sentiment-label">推荐</div>
+                        <div class="sentiment-track">
+                            <div class="sentiment-fill" style="width: 42.9%; --sentiment-color: var(--sentiment-positive);"></div>
+                        </div>
+                        <div class="sentiment-value">33 (42.9%)</div>
+                    </div>
+                    
+                    
+                    
+                    <div class="sentiment-bar">
+                        <div class="sentiment-label">中立</div>
+                        <div class="sentiment-track">
+                            <div class="sentiment-fill" style="width: 2.6%; --sentiment-color: var(--sentiment-neutral);"></div>
+                        </div>
+                        <div class="sentiment-value">2 (2.6%)</div>
+                    </div>
+                    
+                    
+                    
+                    <div class="sentiment-bar">
+                        <div class="sentiment-label">不推荐</div>
+                        <div class="sentiment-track">
+                            <div class="sentiment-fill" style="width: 5.2%; --sentiment-color: var(--sentiment-negative);"></div>
+                        </div>
+                        <div class="sentiment-value">4 (5.2%)</div>
+                    </div>
+                    
+                    
+                    
+                    <div class="sentiment-bar">
+                        <div class="sentiment-label">强烈不推荐</div>
+                        <div class="sentiment-track">
+                            <div class="sentiment-fill" style="width: 10.4%; --sentiment-color: var(--sentiment-strong-negative);"></div>
+                        </div>
+                        <div class="sentiment-value">8 (10.4%)</div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             03 — 核心用户画像
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <div>
+                    <h2 class="section-title">核心用户画像</h2>
+                    <p class="section-subtitle">基于 77 条评论识别的典型用户群体</p>
+                </div>
+            </div>
+
+            <div class="personas-grid">
+                
+                <div class="persona-card depth-elevated" style="--i: 0">
+                    <div class="persona-header">
+                        <div class="persona-name">家庭烘焙爱好者（沉默大多数）</div>
+                        
+                        <div class="persona-count">约占可识别样本的 70%（54 人未提及复购意愿）</div>
+                        
+                    </div>
+                    
+                    <div class="segment-need">用合理价格获得"傻瓜式"方形吐司烘焙体验</div>
+                    
+                    
+                    <div class="persona-tags">
+                        
+                        <span class="persona-tag">关键特征：</span>
+                        
+                        <span class="persona-tag">自用家用，将面包烘焙作为日常家庭饮食的一部分</span>
+                        
+                        <span class="persona-tag">从传统面包模具或 Dutch Oven 升级而来，追求方形三明治面包</span>
+                        
+                        <span class="persona-tag">关注防粘性能，希望简化烘焙流程（不铺纸、不涂油）</span>
+                        
+                    </div>
+                    
+                    
+                    
+                    <blockquote class="user-quote" style="margin-top: var(--sp-md);">Makes a perfect loaf every time. Because it is smaller you need a bread recipe that is 3 1/2 cups of flour or less.</blockquote>
+                    
+                    
+                </div>
+                
+                <div class="persona-card depth-elevated" style="--i: 1">
+                    <div class="persona-header">
+                        <div class="persona-name">酸面团/手工面包深度玩家</div>
+                        
+                        <div class="persona-count">约占可识别样本的 15%（酸面团提及者约 5-6 人）</div>
+                        
+                    </div>
+                    
+                    <div class="segment-need">需要一款能媲美高端模具性能但价格更亲民的工具</div>
+                    
+                    
+                    <div class="persona-tags">
+                        
+                        <span class="persona-tag">关键特征：</span>
+                        
+                        <span class="persona-tag">酸面团（sourdough）烘焙专用，频率高（3-4 次/周）</span>
+                        
+                        <span class="persona-tag">技术敏感型用户，关注面包皮色泽、蓬松度、切片均匀性</span>
+                        
+                        <span class="persona-tag">对产品品质有较高预期，会与高端品牌进行横向对比</span>
+                        
+                    </div>
+                    
+                    
+                    
+                    <blockquote class="user-quote" style="margin-top: var(--sp-md);">I would easily compare it to the most expensive pan company in the US. This pan is truly non-stick.</blockquote>
+                    
+                    <blockquote class="user-quote" style="margin-top: var(--sp-md);">I am a sourdough bread baker and I bought this pan specifically to make uniform, soft sandwich loaves.</blockquote>
+                    
+                    
+                </div>
+                
+                <div class="persona-card depth-elevated" style="--i: 2">
+                    <div class="persona-header">
+                        <div class="persona-name">银发家庭烘焙者</div>
+                        
+                        <div class="persona-count">约占可识别样本的 <5%</div>
+                        
+                    </div>
+                    
+                    <div class="segment-need">为家人做出"像店里买的一样好看"的面包</div>
+                    
+                    
+                    <div class="persona-tags">
+                        
+                        <span class="persona-tag">关键特征：</span>
+                        
+                        <span class="persona-tag">55+ 退休人员，为孙辈/家人烘焙面包</span>
+                        
+                        <span class="persona-tag">追求面包外观的"商店感"（uniform slices, store-bought look）</span>
+                        
+                        <span class="persona-tag">对易用性要求高，操作简单是核心需求</span>
+                        
+                    </div>
+                    
+                    
+                    
+                    <blockquote class="user-quote" style="margin-top: var(--sp-md);">Used these pans to make sandwich bread for my great grandkids! Love that it looks like 'store bought' bread for them and that the size of the slices are uniform!</blockquote>
+                    
+                    
+                </div>
+                
+            </div>
+        </section>
+        
+
+        
+        <!-- ============================================
+             04 — 数据遥测矩阵
+             ============================================ -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <div>
+                    <h2 class="section-title">数据遥测矩阵</h2>
+                    <p class="section-subtitle">从情感、功能、场景、价格与高频标签中提取可视化信号</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">情感分布</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart0"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">使用场景分布</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart1"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">功能满意度分布</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart2"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">价格感知</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart3"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">易用性</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart4"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">外观设计</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart5"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">做工</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart6"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card depth-elevated">
+                    <div class="chart-title">耐用性</div>
+                    <div class="chart-frame">
+                        <canvas id="dashboardChart7"></canvas>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             05 — 核心卖点 & 痛点
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <div>
+                    <h2 class="section-title">核心卖点 &amp; 痛点</h2>
+                    <p class="section-subtitle">被正面评价验证的价值 vs 集中指向的负面反馈来源</p>
+                </div>
+            </div>
+
+            <div class="value-pain-grid">
+                <div>
+                    <div class="value-pain-column-title">
+                        <span class="icon-dot" style="background: var(--green);"></span>
+                        Brand Moat
+                    </div>
+                    <div class="cards-list">
+                        
+                        <div class="selling-card">
+                            <div class="selling-card-title">卖点 1：真正的不粘性能</div>
+                            
+                            <div class="selling-card-finding">不粘性能是用户满意度的第一驱动力，"出炉倒扣面包自动跳出"是最高频的正向体验描述。</div>
+                            
+                            
+                            <div class="selling-card-data">50.6% 用户表示超出预期，其中不粘性能是提及最多的具体功能 (N=39 正面)</div>
+                            
+                            
+                            
+                            
+                            <blockquote class="user-quote">Pull out the pan from the oven, take off the lid, turn the pan upside down and out jumps your loaf! Clean up is a cinch too.</blockquote>
+                            
+                            
+                            
+                            <blockquote class="user-quote">no need to add spray, no sticking, doesn't get soggy, gives a high rise to 2lb load bread</blockquote>
+                            
+                            
+                            
+                        </div>
+                        
+                        <div class="selling-card">
+                            <div class="selling-card-title">卖点 2：带盖方形吐司成型</div>
+                            
+                            <div class="selling-card-finding">盖子带来的"方形专业外观"和"面包皮保持松软"是两个最具辨识度的差异化价值。</div>
+                            
+                            
+                            <div class="selling-card-data">至少 15 条正面评论明确提及盖子功能（estimate N=15+）</div>
+                            
+                            
+                            
+                            
+                            <blockquote class="user-quote">The lid is a game changer, giving the bread that beautiful square, professional look</blockquote>
+                            
+                            
+                            
+                            <blockquote class="user-quote">The cover on the pan has a used to keep the crust soft and it worked perfectly!</blockquote>
+                            
+                            
+                            
+                        </div>
+                        
+                        <div class="selling-card">
+                            <div class="selling-card-title">卖点 3：极高性价比</div>
+                            
+                            <div class="selling-card-finding">在 <$20 的价格带，用户认为产品性能可以媲美 3-4 倍价格的竞品。</div>
+                            
+                            
+                            <div class="selling-card-data">10.4% 用户主动提及"超值" (N=8)，5 条竞品对比中有 3 条正面</div>
+                            
+                            
+                            
+                            
+                            <blockquote class="user-quote">under 20 can't beat it, it'll last a long time</blockquote>
+                            
+                            
+                            
+                            <blockquote class="user-quote">I would easily compare it to the most expensive pan company in the US.</blockquote>
+                            
+                            
+                            
+                        </div>
+                        
+                        <div class="selling-card">
+                            <div class="selling-card-title">意外发现：多功能扩展使用</div>
+                            
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div>
+                    <div class="value-pain-column-title">
+                        <span class="icon-dot" style="background: var(--red);"></span>
+                        Vulnerability
+                    </div>
+                    <div class="cards-list">
+                        
+                        
+                        
+                        <div class="pain-card severity-minor">
+                            
+                            <span class="severity-badge minor">致命（Critical）</span>
+                            
+                            <div class="pain-card-title">痛点 #1：不粘涂层脱落</div>
+                            
+                            <div class="pain-card-finding">涂层在使用数月至一年内出现脱落/剥落，直接污染面包，是负面评价的最核心归因。</div>
+                            
+                            
+                            <div class="pain-card-data">在负面评价中占比约 67% (N=8/12)，材质评为"差"的用户 10 人 (13.0%)，做工评为"粗糙"的用户 10 人 (13.0%)</div>
+                            
+                            
+                            
+                            
+                            <blockquote class="user-quote">I've made a total of a dozen loaves in it yet and the coating just came off on my bread. I have ALWAYS coated the inside of the pan with oil before I put the dough in.</blockquote>
+                            
+                            
+                            
+                            <blockquote class="user-quote">nearly the entire exterior crust of my loaf was coated in a rose-gold metallic residue. The 'non-stick' coating has completely failed.</blockquote>
+                            
+                            
+                            
+                        </div>
+                        
+                        
+                        
+                        <div class="pain-card severity-minor">
+                            
+                            <span class="severity-badge minor">严重（Severe）</span>
+                            
+                            <div class="pain-card-title">痛点 #2：边角生锈</div>
+                            
+                            <div class="pain-card-finding">模具边角接缝处容易积水，即使坚持手洗和擦干仍会生锈。</div>
+                            
+                            
+                            <div class="pain-card-data">至少 2 条评论明确提及生锈问题 (N=2)</div>
+                            
+                            
+                            
+                            
+                            <blockquote class="user-quote">Unfortunately after just a few uses the pan started rusting. I always washed and dried it by hand after each use, but it seems like water gets trapped in the corners/edges and causes rusting.</blockquote>
+                            
+                            
+                            
+                        </div>
+                        
+                        
+                        
+                        <div class="pain-card severity-minor">
+                            
+                            <span class="severity-badge minor">一般（Moderate）</span>
+                            
+                            <div class="pain-card-title">痛点 #3：内角清洁困难</div>
+                            
+                            <div class="pain-card-finding">模具内角几何设计导致面包屑容易卡入，需要额外仔细清洗。</div>
+                            
+                            
+                            <div class="pain-card-data">约 2-3 条评论提及 (N=2-3)</div>
+                            
+                            
+                            
+                            
+                            <blockquote class="user-quote">整体好用但内角容易卡面包屑需额外仔细清洗</blockquote>
+                            
+                            
+                            
+                        </div>
+                        
+                        
+                        
+                        <div class="pain-card severity-minor">
+                            
+                            <span class="severity-badge minor">轻微（Minor）</span>
+                            
+                            <div class="pain-card-title">痛点 #4：包装运输损坏</div>
+                            
+                            <div class="pain-card-finding">个别用户收到时产品漆面已有破损脱落。</div>
+                            
+                            
+                            <div class="pain-card-data">包装评为"破损"的用户 2 人 (2.6%)</div>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             06 — 典型用户深度解析
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <div>
+                    <h2 class="section-title">典型用户深度解析</h2>
+                    <p class="section-subtitle">原声穿透与典型受众镜像解析</p>
+                </div>
+            </div>
+            <div class="stories-grid">
+                
+                <div class="story-card" style="--i: 0">
+                    <div class="story-sentiment-bar negative"></div>
+                    <div class="story-content">
+                        <div class="story-title">用户 1：从惊喜到愤怒的酸面团烘焙者</div>
+                        
+                        <div class="story-profile">46-55 岁酸面团面包爱好者，对模具品质有专业级预期</div>
+                        
+                        
+                        <div style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: var(--sp-md);">
+                            情感倾向：负面（强烈不推荐）
+                        </div>
+                        
+                        
+                        <div class="story-need">制作外形统一、外皮松软的酸面团三明治面包</div>
+                        
+                        
+                        <div class="story-quotes">
+                            
+                            <div class="story-quote">nearly the entire exterior crust of my loaf was coated in a rose-gold metallic residue. The 'non-stick' coating has completely failed.</div>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="story-card" style="--i: 1">
+                    <div class="story-sentiment-bar positive"></div>
+                    <div class="story-content">
+                        <div class="story-title">用户 2：被性价比征服的家庭烘焙妈妈</div>
+                        
+                        <div class="story-profile">36-45 岁女性，为家人定期烘焙三明治面包</div>
+                        
+                        
+                        <div style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: var(--sp-md);">
+                            情感倾向：正面（强烈推荐）
+                        </div>
+                        
+                        
+                        <div class="story-need">价格合理、操作简单、面包外观像商店购买</div>
+                        
+                        
+                        <div class="story-quotes">
+                            
+                            <div class="story-quote">Makes a perfect loaf every time. My husband loves his sandwiches made with this fresh, delicious bread.</div>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <div class="story-card" style="--i: 2">
+                    <div class="story-sentiment-bar negative"></div>
+                    <div class="story-content">
+                        <div class="story-title">用户 3：遭遇生锈的理性失望者</div>
+                        
+                        <div class="story-profile">家庭面包烘焙者，使用约 8 个月</div>
+                        
+                        
+                        <div style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: var(--sp-md);">
+                            情感倾向：负面（不推荐）
+                        </div>
+                        
+                        
+                        <div class="story-need">一款耐用的面包/蛋糕两用模具</div>
+                        
+                        
+                        <div class="story-quotes">
+                            
+                            <div class="story-quote">Unfortunately after just a few uses the pan started rusting. I always washed and dried it by hand after each use.</div>
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             07 — 改进建议
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <div>
+                    <h2 class="section-title">改进建议</h2>
+                    <p class="section-subtitle">按优先级排序的产品 / 服务 / 期望管理建议</p>
+                </div>
+            </div>
+
+            <div class="improvements-groups">
+                
+                
+                <div class="improvement-group">
+                    
+                    <div class="improvement-group-title">产品改进</div>
+                    
+                    
+                    <div class="improvement-item">
+                        <span class="priority-badge p0">P0</span>
+                        <div class="improvement-content">
+                            <div class="improvement-title">升级涂层工艺，建立出厂涂层附着力检测标准</div>
+                            
+                            <div class="improvement-desc">与供应商联合排查涂层脱落批次，引入高温循环测试（模拟 50 次烘焙+手洗），不合格批次不出货（关联痛点: #1）</div>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="improvement-item">
+                        <span class="priority-badge p1">P1</span>
+                        <div class="improvement-content">
+                            <div class="improvement-title">优化边角密封工艺，消除生锈风险</div>
+                            
+                            <div class="improvement-desc">在模具边角接缝处增加密封涂层或采用折边包覆工艺，减少裸露金属面积（关联痛点: #2）</div>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="improvement-item">
+                        <span class="priority-badge p2">P2</span>
+                        <div class="improvement-content">
+                            <div class="improvement-title">将内角改为小圆角设计</div>
+                            
+                            <div class="improvement-desc">在保持方形吐司成型能力的前提下，将内角从直角改为 R2-3mm 小圆角，改善清洁便利性（关联痛点: #3）</div>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+                
+                
+                
+                <div class="improvement-group">
+                    
+                    <div class="improvement-group-title">用户期望</div>
+                    
+                    
+                    <div class="improvement-item">
+                        <span class="priority-badge p0">P0</span>
+                        <div class="improvement-content">
+                            <div class="improvement-title">Listing 增加涂层保养指南 + 寿命预期说明</div>
+                            
+                            <div class="improvement-desc">在 A+ 页面和产品插卡中明确标注：①手洗不可洗碗机 ②使用软布清洗 ③建议每次使用后完全晾干再收纳 ④涂层为消耗品，正常使用寿命约 X 个月（关联痛点: #1, #2）</div>
+                            
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="improvement-item">
+                        <span class="priority-badge p1">P1</span>
+                        <div class="improvement-content">
+                            <div class="improvement-title">优化包装缓冲设计</div>
+                            
+                            <div class="improvement-desc">增加模具间隔离层和边角保护，减少运输损坏（关联痛点: #4）</div>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             08 — 机会与差异化
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <div>
+                    <h2 class="section-title">机会与差异化</h2>
+                    <p class="section-subtitle">市场机会与竞争格局洞察</p>
+                </div>
+            </div>
+
+            <div class="opportunities-grid">
+                
+                <div class="opportunity-card" style="--i: 0">
+                    <div class="opportunity-card-title">机会 1：做"涂层寿命透明化"的行业先行者</div>
+                    <div class="opportunity-card-finding">市面上几乎所有涂层模具品牌都对涂层寿命避而不谈，用户没有合理的预期参照。率先坦白"涂层非永久性消耗品"并给出保养指南，反而能在同类产品中建立差异化信任。</div>
+                    
+                    <div class="opportunity-card-data">负面评价中 67% 源于"涂层应该永久不粘"的错误预期 (N=8)</div>
+                    
+                    
+                    
+                    
+                    <blockquote class="user-quote">I've made a total of a dozen loaves in it yet and the coating just came off</blockquote>
+                    
+                    
+                    
+                </div>
+                
+                <div class="opportunity-card" style="--i: 1">
+                    <div class="opportunity-card-title">机会 2：推出无涂层不锈钢版本覆盖"安全派"用户</div>
+                    <div class="opportunity-card-finding">涂层脱落后用户的首选替代方案是"不锈钢无涂层模具"和"美国制造无涂层烤盘"，这部分用户愿意为食品安全多付费但找不到合适的中价位选择。</div>
+                    
+                    <div class="opportunity-card-data">2 条负面评论明确提及寻找无涂层替代品 (N=2)</div>
+                    
+                    
+                    
+                    
+                    <blockquote class="user-quote">The non-stick coating has completely failed. I will be switching to uncoated bread pans made in the USA.</blockquote>
+                    
+                    
+                    
+                </div>
+                
+                <div class="opportunity-card" style="--i: 2">
+                    <div class="opportunity-card-title">机会 3：打造"面包烘焙入门套装"提升客单价</div>
+                    <div class="opportunity-card-finding">附赠的面团切割刀被反复提及为惊喜赠品，用户对"一站式解决方案"有明确需求。</div>
+                    
+                    <div class="opportunity-card-data">样本2 特意提及"comes with 3 dough cutters"作为加分项</div>
+                    
+                    
+                    
+                    
+                    <blockquote class="user-quote">comes with 3 dough cutter/scrapers also, recommend watching YouTube on how to use pan w/lid</blockquote>
+                    
+                    
+                    
+                </div>
+                
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             09 — 行动决策仪表盘
+             ============================================ -->
+        
+
+        <!-- ============================================
+             10 — 精选评论样本
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">10</span>
+                <div>
+                    <h2 class="section-title">精选评论样本</h2>
+                    <p class="section-subtitle">高信息密度评论深度解析</p>
+                </div>
+            </div>
+            <div class="samples-list">
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-positive">强烈推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">This nonstick bread pan with lid has completely elevated my baking! The quality is top-notch—sturdy, durable, and truly nonstick. My loaves slide out effortlessly with perfect shape and golden crust every time. The lid is a game changer, giving the bread that beautiful square, professional look while helping it bake evenly throughout. I've used it for sandwich bread, brioche, and even pound cake—it works like a charm. Cleanup is a breeze too, just a quick rinse and wipe. If you love baking at home, this pan is a must-have in your kitchen. Absolutely worth it!</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超出预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">不粘/面包完美脱模/带盖做出方形专业外观/均匀烘焙/多功能适用三明治面包布里欧修磅蛋糕/易清洁</span>
+                            
+                            
+                            
+                            <span class="sample-tag">优秀</span>
+                            
+                            
+                            
+                            <span class="sample-tag">精细</span>
+                            
+                            
+                            
+                            <span class="sample-tag">耐用</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">简单</span>
+                            
+                            
+                            
+                            <span class="sample-tag">满意</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超值</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">会复购</span>
+                            
+                            
+                            
+                            <span class="sample-tag">强烈推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-positive">强烈推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">Couldn't recommend more highly, gives nice brown color, no need to add spray, no sticking, doesn't get soggy, gives a high rise to 2lb load bread, has cover to slide over to keep fresh, suggest not using in dishwasher, use soft material to wash, under 20 can't beat it, it'll last a long time, comes with 3 knives that give differed design when cutting dough</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超出预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">烘焙上色均匀/防粘/不积水汽/高蓬发/带滑动盖保鲜/附赠3把面团切割刀</span>
+                            
+                            
+                            
+                            <span class="sample-tag">优秀</span>
+                            
+                            
+                            
+                            <span class="sample-tag">精细</span>
+                            
+                            
+                            
+                            <span class="sample-tag">耐用</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">简单</span>
+                            
+                            
+                            
+                            <span class="sample-tag">满意</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超值</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">会复购</span>
+                            
+                            
+                            
+                            <span class="sample-tag">强烈推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-positive">强烈推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">There is nothing I could say bad about this product. I would easily compare it to the most expensive "pan" company in the "US".This pan is truly non-stick. Pull out the pan from the oven, take off the lid, turn the pan upside down and out jumps your loaf! Clean up is a cinch too.Just be aware that home made bread will only last up to about 5 or 6 days. So you'll need at least 2 people eating that 13" loaf of bread. 1 person will never be able to eat that much bread in less than 6 days. I know...I've tried. So I'll bake with my 9" pullman until I have company.</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超出预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">真正不粘：出炉倒扣面包自动脱模；清洁极简；自制面包保质约5-6天；13寸需两人食用、独居用9寸更合适</span>
+                            
+                            
+                            
+                            <span class="sample-tag">优秀</span>
+                            
+                            
+                            
+                            <span class="sample-tag">精细</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">简单</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">超值</span>
+                            
+                            
+                            
+                            <span class="sample-tag">the most expensive pan company in the US（美国最贵模具品牌）</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">强烈推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-negative">强烈不推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ☆
+                            
+                            ☆
+                            
+                            ☆
+                            
+                            ☆
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">I bought this back in March of 2025 so this Pullman pan is less than a year old I don't believe I've made a total of a dozen loaves in it yet and the coating just came off on my bread.I have ALWAYS coated the inside of the pan with oil before I put the dough in. Until today the previous loaves have released just fine but this one stuck pulled the coating off and actually rusted the metal underneath all within 2 hours of the dough rising in the pan and then cooking in the oven. The brown and the images around the top is bred that still stuck that I did not try and clean off once I saw the coating was missing The orange below it where all of the gray spots are is rust that wasn't there when I put the loaf in I literally sprayed it down with peanut oil and then wiped it down with a paper towel so the peanut oil covered every inch of the inside of the pan I did the same thing to the lid It has rust spots on it too All six sides and even the bottom. Sadly I cannot recommend this product to anyone I'm going to go shopping for one that is just metal with no coatings on it because I really enjoyed making loaf bread with my first Pullman pan.</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">46-55</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">低于预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">面包烘焙、涂层脱落导致面包粘连</span>
+                            
+                            
+                            
+                            <span class="sample-tag">差</span>
+                            
+                            
+                            
+                            <span class="sample-tag">粗糙</span>
+                            
+                            
+                            
+                            <span class="sample-tag">易坏</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">困难</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">偏贵</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">不会</span>
+                            
+                            
+                            
+                            <span class="sample-tag">强烈不推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-negative">强烈不推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ☆
+                            
+                            ☆
+                            
+                            ☆
+                            
+                            ☆
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">I purchased this pan in January. I am a sourdough bread baker and I bought this pan specifically to make uniform, soft sandwich loaves.Initially, this pan was fantastic but I just used it to bake today and nearly the entire exterior crust of my loaf was coated in a rose-gold metallic residue. The "non-stick coating" on this product is obviously cheap. I'm throwing it out immediately and will be purchasing a non-coated, American Made pan to replace it. Wish I had just spent the money and purchased a higher quality pan to begin with.Don't buy this. Spend the extra money and buy a higher quality loaf pan.</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">低于预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">不粘涂层脱落，玫瑰金色金属残留污染面包外皮</span>
+                            
+                            
+                            
+                            <span class="sample-tag">差</span>
+                            
+                            
+                            
+                            <span class="sample-tag">粗糙</span>
+                            
+                            
+                            
+                            <span class="sample-tag">易坏</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">偏贵</span>
+                            
+                            
+                            
+                            <span class="sample-tag">美国制造无涂层烤盘</span>
+                            
+                            
+                            
+                            <span class="sample-tag">不会</span>
+                            
+                            
+                            
+                            <span class="sample-tag">强烈不推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment negative">不推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ☆
+                            
+                            ☆
+                            
+                            ☆
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">I've been using this pan for about 8 months. It works well for bread and cakes/loafs. Unfortunately after just a few uses the pan started rusting. I always washed and dried it by hand after each use, but it seems like water gets trapped in the corners/edges and causes rusting.</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">低于预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">烘焙面包蛋糕/边角积水生锈</span>
+                            
+                            
+                            
+                            <span class="sample-tag">差</span>
+                            
+                            
+                            
+                            <span class="sample-tag">粗糙</span>
+                            
+                            
+                            
+                            <span class="sample-tag">易坏</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">不会</span>
+                            
+                            
+                            
+                            <span class="sample-tag">不推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-positive">强烈推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">Makes a perfect loaf every time. Because it is smaller you need a bread recipe that is 3 1/2 cups of flour or less. My husband loves his sandwiches made with this fresh, delicious bread. Tried adding cinnamon, sugar, and raisins after rolling out the dough and before the final roll up for pan rise. Made a beautiful swirled cinnamon bread. Slices fit my toaster to the delight of my family.</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            <span class="sample-tag">女性</span>
+                            
+                            
+                            
+                            <span class="sample-tag">36-45</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超出预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">面包形状完美、适配3.5杯面粉食谱、可做肉桂葡萄干漩涡面包、面包片适配烤面包机</span>
+                            
+                            
+                            
+                            <span class="sample-tag">良好</span>
+                            
+                            
+                            
+                            <span class="sample-tag">精细</span>
+                            
+                            
+                            
+                            <span class="sample-tag">耐用</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">简单</span>
+                            
+                            
+                            
+                            <span class="sample-tag">满意</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">强烈推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-positive">强烈推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">I love this pan, it's perfect for what I wanted. I wanted something to make sandwhich loaf bread and now I am using this to make bread 3 to 4 times a week. It cooks so nicely. I do a lot of my sourdough loaves for overnight, and just place them.in this pan and in the frig all night. Then in the morning pull it out with the top on amd sit for a few hours to rise and then cook it. It makes the best loaves.</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            <span class="sample-tag">女性</span>
+                            
+                            
+                            
+                            <span class="sample-tag">36-45</span>
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超出预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">三明治面包烘焙、酸面包隔夜发酵</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">简单</span>
+                            
+                            
+                            
+                            <span class="sample-tag">满意</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">强烈推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                <div class="sample-card" onclick="this.classList.toggle('expanded')">
+                    <div class="sample-header">
+                        <span class="sample-sentiment strong-positive">强烈推荐</span>
+                        
+                        <div class="sample-rating">
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                            ★
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="sample-body">
+                        <p class="sample-text">Used these pans to make sandwich bread for my great grandkids! Love that it looks like "store bought" bread for them and that the size of the slices are uniform! Bread came out of the pan easily. The cover on the pan has a used to keep the crust soft and it worked perfectly!</p>
+                        
+                        <div class="sample-tags">
+                            
+                            
+                            <span class="sample-tag">女性</span>
+                            
+                            
+                            
+                            <span class="sample-tag">55+</span>
+                            
+                            
+                            
+                            <span class="sample-tag">退休人员</span>
+                            
+                            
+                            
+                            <span class="sample-tag">自用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">家用</span>
+                            
+                            
+                            
+                            <span class="sample-tag">超出预期</span>
+                            
+                            
+                            
+                            <span class="sample-tag">面包脱模容易/盖子保持面包皮松软/切片均匀</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">简单</span>
+                            
+                            
+                            
+                            <span class="sample-tag">满意</span>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <span class="sample-tag">强烈推荐</span>
+                            
+                            
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             11 — 深度内容（剩余章节）
+             ============================================ -->
+        
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">11</span>
+                <div>
+                    <h2 class="section-title">深度内容</h2>
+                    <p class="section-subtitle">评论时间趋势、情感差距、关键词聚类、购买漏斗等完整分析</p>
+                </div>
+            </div>
+
+            <div class="deep-content depth-default" style="padding: var(--sp-xl); border-radius: 10px;">
+                <h2>二、关键数据概览</h2>
+<h3>有效维度统计</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>关键类别</th>
+<th>占比</th>
+<th>样本量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总体评价</td>
+<td>正面（推荐+强烈推荐）</td>
+<td>81.8%</td>
+<td>N=63</td>
+</tr>
+<tr>
+<td>总体评价</td>
+<td>负面（不推荐+强烈不推荐）</td>
+<td>15.6%</td>
+<td>N=12</td>
+</tr>
+<tr>
+<td>功能满意度</td>
+<td>超出预期</td>
+<td>50.6%</td>
+<td>N=39</td>
+</tr>
+<tr>
+<td>功能满意度</td>
+<td>符合预期</td>
+<td>31.2%</td>
+<td>N=24</td>
+</tr>
+<tr>
+<td>功能满意度</td>
+<td>低于预期</td>
+<td>18.2%</td>
+<td>N=14</td>
+</tr>
+<tr>
+<td>易用性</td>
+<td>简单</td>
+<td>44.2%</td>
+<td>N=34</td>
+</tr>
+<tr>
+<td>易用性</td>
+<td>适中</td>
+<td>10.4%</td>
+<td>N=8</td>
+</tr>
+<tr>
+<td>材质质量</td>
+<td>优秀</td>
+<td>16.9%</td>
+<td>N=13</td>
+</tr>
+<tr>
+<td>材质质量</td>
+<td>差</td>
+<td>13.0%</td>
+<td>N=10</td>
+</tr>
+<tr>
+<td>复购意愿</td>
+<td>不会</td>
+<td>15.6%</td>
+<td>N=12</td>
+</tr>
+<tr>
+<td>复购意愿</td>
+<td>会复购</td>
+<td>14.3%</td>
+<td>N=11</td>
+</tr>
+</tbody>
+</table>
+<p>正面评价占绝对主导（81.8%），但&quot;强烈不推荐&quot;占比 10.4% 高于一般消费品基准，暗示产品质量一致性存在问题。使用场景和购买角色均为 100% 自用+家用，用户画像高度统一。</p>
+<blockquote>
+<p>以下维度因有效数据不足（信度 &lt; 40%）在本章不展开：人群性别/年龄/职业、服务（发货/客服/保修）、价格感知、竞品对比。完整统计数据见报告附录。</p>
+</blockquote>
+<hr />
+<hr />
+<h2>十、评分与文本情感背离</h2>
+<h3>背离概况</h3>
+<p>在 77 条评论中，识别出约 5 条存在评分-文本背离，占比约 6.5%。主要背离类型为&quot;低分归因错位&quot;——用户因产品本身的质量问题（涂层脱落、生锈）给出低分，但文本中对产品概念仍持有认可。</p>
+<table>
+<thead>
+<tr>
+<th>背离类型</th>
+<th>数量</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高分低情</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>低分高情</td>
+<td>3</td>
+<td>3.9%</td>
+</tr>
+<tr>
+<td>中分混合</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+</tbody>
+</table>
+<h3>背离发现</h3>
+<p><strong>发现 1：低分归因错位——&quot;产品概念很好，但涂层毁了它&quot;</strong>
+3 位给出&quot;强烈不推荐&quot;的用户在评论文本中明确表示对产品设计理念的认可，负面情绪完全聚焦于涂层脱落这一单一问题。这意味着产品核心价值主张本身没有问题，问题出在落地执行的品质一致性。</p>
+<blockquote>
+<p>&quot;Initially, this pan was fantastic but I just used it to bake today and nearly the entire exterior crust of my loaf was coated in a rose-gold metallic residue.&quot; — 样本5（1 星，实际情感：对产品概念正面，对涂层极度负面）</p>
+</blockquote>
+<p><strong>发现 2：高分低情——满意但隐忧</strong>
+少数 4 星推荐用户在文本中表达了对涂层长期耐久性的担忧，虽然当前体验良好，但观察到了褪色或轻微磨损的早期信号。</p>
+<blockquote>
+<p>&quot;颜色好看但担心多次清洗后褪色&quot; — 功能_具体功能标签（4 星推荐，实际情感：满意但有隐忧）</p>
+</blockquote>
+<h3>修正后的情感分布</h3>
+<ul>
+<li>原始：正面 81.8% / 中立 2.6% / 负面 15.6%</li>
+<li>修正后：正面 83.1% / 中立 2.6% / 负面 14.3%</li>
+</ul>
+<blockquote>
+<p>修正幅度较小（1-2 个百分点），说明本产品的评分-文本一致性整体较好，背离案例主要集中在涂层相关的极端负面评价中。</p>
+</blockquote>
+<hr />
+<hr />
+<h2>十一、关键词与话题聚类</h2>
+<h3>话题 1：不粘与脱模体验</h3>
+<ul>
+<li></li>
+</ul>
+<h2><strong>核心发现</strong>：&quot;面包自己跳出来&quot;是不粘性能的最强用户证言，直接驱动满意度。</h2>
+<h2><strong>数据支撑</strong>：约 35-40% 的评论涉及不粘/脱模体验 (N≈28)</h2>
+<p><strong>情感倾向</strong>：正面为主，但高端用户在涂层脱落后情感急转</p>
+<ul>
+<li><strong>核心关键词</strong>：不粘、脱模、易清洁、无需喷油</li>
+<li></li>
+</ul>
+<p><strong>用户原话</strong>：</p>
+<blockquote>
+<p>&quot;My loaves slide out effortlessly with perfect shape and golden crust every time.&quot; — 强烈推荐（样本1）</p>
+</blockquote>
+<h3>话题 2：方形外观与盖子功能</h3>
+<ul>
+<li></li>
+</ul>
+<h2><strong>核心发现</strong>：盖子是最具差异化认知的功能，用户用&quot;game changer&quot;&quot;store-bought look&quot;等强情感词汇描述。</h2>
+<h2><strong>数据支撑</strong>：约 20-25% 的评论明确提及盖子或方形外观 (N≈18)</h2>
+<p><strong>情感倾向</strong>：几乎 100% 正面，是零差评的功能点</p>
+<ul>
+<li><strong>核心关键词</strong>：方形、盖子、专业外观、均匀切片、外皮松软</li>
+<li></li>
+</ul>
+<p><strong>用户原话</strong>：</p>
+<blockquote>
+<p>&quot;The lid is a game changer, giving the bread that beautiful square, professional look&quot; — 强烈推荐（样本1）</p>
+</blockquote>
+<h3>话题 3：涂层质量与耐久</h3>
+<ul>
+<li></li>
+</ul>
+<h2><strong>核心发现</strong>：本产品最具分裂性的话题——涂层是推荐者的最爱、批评者的最恨。</h2>
+<h2><strong>数据支撑</strong>：约 20% 评论涉及涂层材质/耐久性 (N≈15)</h2>
+<p><strong>情感倾向</strong>：两极分化，13% 评为&quot;差&quot;vs 23% 评为&quot;优秀/良好&quot;</p>
+<ul>
+<li><strong>核心关键词</strong>：涂层脱落、生锈、金属残留、不耐用</li>
+<li></li>
+</ul>
+<p><strong>用户原话</strong>：</p>
+<blockquote>
+<p>&quot;the coating just came off on my bread&quot; — 强烈不推荐（样本4）</p>
+</blockquote>
+<h3>话题 4：性价比感知</h3>
+<ul>
+<li></li>
+</ul>
+<h2><strong>核心发现</strong>：在涂层正常工作时，用户普遍认为&quot;这个价格无可匹敌&quot;；涂层出问题后价值感知急剧反转。</h2>
+<h2><strong>数据支撑</strong>：约 15.6% 评论涉及价格感知 (N=12)</h2>
+<p><strong>情感倾向</strong>：正面为主（超值 8 人 vs 偏贵 4 人）</p>
+<ul>
+<li><strong>核心关键词</strong>：低于20美元、媲美高端品牌、超值、偏贵</li>
+<li></li>
+</ul>
+<p><strong>用户原话</strong>：</p>
+<blockquote>
+<p>&quot;under 20 can't beat it, it'll last a long time&quot; — 强烈推荐（样本2）</p>
+</blockquote>
+<h3>话题 5：烘焙场景与用途</h3>
+<ul>
+<li></li>
+</ul>
+<h2><strong>核心发现</strong>：酸面团烘焙和三明治面包是两个最主要的烘焙场景，用户大多是经验丰富的家庭面包师。</h2>
+<h2><strong>数据支撑</strong>：约 18-22% 评论明确提到具体烘焙类型 (N≈16)</h2>
+<p><strong>情感倾向</strong>：中性偏正面</p>
+<ul>
+<li><strong>核心关键词</strong>：酸面团、三明治面包、家庭烘焙、多功能</li>
+<li></li>
+</ul>
+<p><strong>用户原话</strong>：</p>
+<blockquote>
+<p>&quot;I am a sourdough bread baker and I bought this pan specifically to make uniform, soft sandwich loaves.&quot; — 强烈不推荐（样本5）</p>
+</blockquote>
+<h3>高优话题识别</h3>
+<ul>
+<li><strong>高优改进话题</strong>：涂层质量与耐久——高提及 + 高负面，是当前最紧迫的问题</li>
+<li><strong>核心优势话题</strong>：方形外观与盖子功能——高提及 + 高正面，是品牌应持续强化的竞争壁垒</li>
+</ul>
+<hr />
+<hr />
+<h2>十二、购买动机归因链</h2>
+<blockquote>
+<p>当前样本量不足以支撑完整的购买漏斗分析（明确提及购买动机的有效样本约 15 条），以下为基于有限数据的初步观察。</p>
+</blockquote>
+<h3>购买动机归因链</h3>
+<p><strong>需求触发</strong>：约 70% 的可识别动机来自&quot;自身需求升级&quot;——用户从传统面包模具或 Dutch Oven 转向 Pullman 模具，核心驱动力是追求方形三明治面包的专业外观和均匀切片体验。</p>
+<blockquote>
+<p>&quot;I wanted something to make sandwich loaf bread and now I am using this to make bread 3 to 4 times a week.&quot; — 强烈推荐（样本8）</p>
+</blockquote>
+<p><strong>选择决策</strong>：前三决策因子依次为：<strong>不粘性能（最核心）&gt; 带盖方形成型 &gt; 价格</strong>。核心差异化因素是&quot;以低于 20 美元的价格获得媲美美国最贵品牌的性能&quot;。产品标题中包含的&quot;Pullman&quot;&quot;with Lid&quot;&quot;Nonstick&quot;三个关键词精准匹配了用户搜索和决策路径。</p>
+<blockquote>
+<p>&quot;I would easily compare it to the most expensive pan company in the US. This pan is truly non-stick.&quot; — 强烈推荐（样本3）</p>
+</blockquote>
+<p><strong>购后评价</strong>：最终星级由两个&quot;关键时刻&quot;决定——<strong>打开盖子看到完美方形面包的&quot;顿悟时刻&quot;</strong> 驱动正面评价；<strong>发现涂层残留在面包上的&quot;失望时刻&quot;</strong> 驱动负面评价。50.6% 的用户在说明书/包装上无涂层保养信息的情况下仍给出了&quot;超出预期&quot;的评价，说明产品本身的初始体验足够强大；但 18.2% 的&quot;低于预期&quot;几乎全部指向涂层寿命问题。</p>
+<hr />
+<hr />
+<h2>附录：完整维度统计数据</h2>
+<h3>说明</h3>
+<p>此附录包含完整的维度统计数据，供交叉验证使用。正文第二章仅展示有效维度的关键摘要，完整数据在此呈现。</p>
+<p><strong>人群_性别</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不明</td>
+<td>72</td>
+<td>93.5%</td>
+</tr>
+<tr>
+<td>女性</td>
+<td>5</td>
+<td>6.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>人群_年龄段</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不明</td>
+<td>59</td>
+<td>76.6%</td>
+</tr>
+<tr>
+<td>36-45</td>
+<td>9</td>
+<td>11.7%</td>
+</tr>
+<tr>
+<td>26-35</td>
+<td>6</td>
+<td>7.8%</td>
+</tr>
+<tr>
+<td>55+</td>
+<td>2</td>
+<td>2.6%</td>
+</tr>
+<tr>
+<td>46-55</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>人群_职业</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不明</td>
+<td>75</td>
+<td>97.4%</td>
+</tr>
+<tr>
+<td>退休人员</td>
+<td>2</td>
+<td>2.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>人群_购买角色</strong> — 信度：高</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自用</td>
+<td>77</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>场景_使用场景</strong> — 信度：高</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>家用</td>
+<td>77</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>功能_满意度</strong> — 信度：高</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超出预期</td>
+<td>39</td>
+<td>50.6%</td>
+</tr>
+<tr>
+<td>符合预期</td>
+<td>24</td>
+<td>31.2%</td>
+</tr>
+<tr>
+<td>低于预期</td>
+<td>14</td>
+<td>18.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>功能_具体功能</strong> — 信度：高</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面包烘焙</td>
+<td>4</td>
+<td>5.2%</td>
+</tr>
+<tr>
+<td>烘焙面包</td>
+<td>2</td>
+<td>2.6%</td>
+</tr>
+<tr>
+<td>未提及</td>
+<td>2</td>
+<td>2.6%</td>
+</tr>
+<tr>
+<td>其他聚合（详见上文完整列表）</td>
+<td>69</td>
+<td>89.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>质量_材质</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>49</td>
+<td>63.6%</td>
+</tr>
+<tr>
+<td>优秀</td>
+<td>13</td>
+<td>16.9%</td>
+</tr>
+<tr>
+<td>差</td>
+<td>10</td>
+<td>13.0%</td>
+</tr>
+<tr>
+<td>良好</td>
+<td>5</td>
+<td>6.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>质量_做工</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>51</td>
+<td>66.2%</td>
+</tr>
+<tr>
+<td>精细</td>
+<td>13</td>
+<td>16.9%</td>
+</tr>
+<tr>
+<td>粗糙</td>
+<td>10</td>
+<td>13.0%</td>
+</tr>
+<tr>
+<td>一般</td>
+<td>3</td>
+<td>3.9%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>质量_耐用性</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>57</td>
+<td>74.0%</td>
+</tr>
+<tr>
+<td>耐用</td>
+<td>10</td>
+<td>13.0%</td>
+</tr>
+<tr>
+<td>易坏</td>
+<td>9</td>
+<td>11.7%</td>
+</tr>
+<tr>
+<td>一般</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>服务_发货速度</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>77</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>服务_包装质量</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>74</td>
+<td>96.1%</td>
+</tr>
+<tr>
+<td>破损</td>
+<td>2</td>
+<td>2.6%</td>
+</tr>
+<tr>
+<td>一般</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>服务_客服响应</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>77</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>服务_退换货</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>72</td>
+<td>93.5%</td>
+</tr>
+<tr>
+<td>困难</td>
+<td>4</td>
+<td>5.2%</td>
+</tr>
+<tr>
+<td>顺畅</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>服务_保修</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>77</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>体验_舒适度</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>77</td>
+<td>100.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>体验_易用性</strong> — 信度：中</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>简单</td>
+<td>34</td>
+<td>44.2%</td>
+</tr>
+<tr>
+<td>未提及</td>
+<td>32</td>
+<td>41.6%</td>
+</tr>
+<tr>
+<td>适中</td>
+<td>8</td>
+<td>10.4%</td>
+</tr>
+<tr>
+<td>困难</td>
+<td>3</td>
+<td>3.9%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>体验_外观设计</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>55</td>
+<td>71.4%</td>
+</tr>
+<tr>
+<td>满意</td>
+<td>18</td>
+<td>23.4%</td>
+</tr>
+<tr>
+<td>不满意</td>
+<td>4</td>
+<td>5.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>体验_价格感知</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>65</td>
+<td>84.4%</td>
+</tr>
+<tr>
+<td>超值</td>
+<td>8</td>
+<td>10.4%</td>
+</tr>
+<tr>
+<td>偏贵</td>
+<td>4</td>
+<td>5.2%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竞品_竞品对比</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无</td>
+<td>72</td>
+<td>93.5%</td>
+</tr>
+<tr>
+<td>其他品牌（3-4倍价格）</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>generic bread tins</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>stainless steel</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>the most expensive pan company in the US</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+<tr>
+<td>美国制造无涂层烤盘</td>
+<td>1</td>
+<td>1.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>复购_复购意愿</strong> — 信度：低</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未提及</td>
+<td>54</td>
+<td>70.1%</td>
+</tr>
+<tr>
+<td>不会</td>
+<td>12</td>
+<td>15.6%</td>
+</tr>
+<tr>
+<td>会复购</td>
+<td>11</td>
+<td>14.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>情感_总体评价</strong> — 信度：高</p>
+<table>
+<thead>
+<tr>
+<th>类别</th>
+<th>人数</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>推荐</td>
+<td>33</td>
+<td>42.9%</td>
+</tr>
+<tr>
+<td>强烈推荐</td>
+<td>30</td>
+<td>39.0%</td>
+</tr>
+<tr>
+<td>强烈不推荐</td>
+<td>8</td>
+<td>10.4%</td>
+</tr>
+<tr>
+<td>不推荐</td>
+<td>4</td>
+<td>5.2%</td>
+</tr>
+<tr>
+<td>中立</td>
+<td>2</td>
+<td>2.6%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+
+            </div>
+        </section>
+        
+
+        <!-- ============================================
+             FOOTER
+             ============================================ -->
+        <footer class="footer">
+            <div class="footer-logo">Amazon Review Analyzer</div>
+            <p>Generated by AI &middot; </p>
+            <p style="margin-top: 0.5rem; font-size: 0.7rem;">
+                Powered by Claude AI &middot; Multi-Dimension Tag System &middot; User Persona Analysis
+            </p>
+        </footer>
+    </div>
+
+    <!-- ============================================
+         CHART.JS INIT — 主题化配置
+         ============================================ -->
+    <script>
+        function toggleCollapsible(id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.toggle('expanded');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!window.Chart) return;
+
+            var ct = {"defaultBorderColor": "rgba(255,255,255,0.06)", "defaultColor": "#9a9186", "gridColor": "rgba(255,255,255,0.04)", "legendColor": "#9a9186", "legendFont": "\u0027IBM Plex Mono\u0027, monospace", "palette": ["#d4a73a", "#5f9a4e", "#c94444", "#6a9bc7", "#c4883a", "#8a8278", "#a33030"], "tickColor": "#6b6560", "tickFont": "\u0027IBM Plex Mono\u0027, monospace", "tooltipBg": "rgba(17,17,17,0.96)", "tooltipBodyColor": "#ece5d8", "tooltipBodyFont": "\u0027Source Sans 3\u0027, sans-serif", "tooltipBorderColor": "rgba(212,167,58,0.3)", "tooltipTitleColor": "#d4a73a", "tooltipTitleFont": "\u0027IBM Plex Mono\u0027, monospace"} || {};
+
+            Chart.defaults.color = ct.defaultColor || '#9a9186';
+            Chart.defaults.borderColor = ct.defaultBorderColor || 'rgba(255,255,255,0.06)';
+
+            var dashboardCharts = [{"config": {"data": {"datasets": [{"backgroundColor": ["#3fb950", "#7ee787", "#8b949e", "#ff7b72", "#da3633"], "borderColor": "#161b22", "borderWidth": 2, "data": [30, 33, 2, 4, 8]}], "labels": ["\u5f3a\u70c8\u63a8\u8350", "\u63a8\u8350", "\u4e2d\u7acb", "\u4e0d\u63a8\u8350", "\u5f3a\u70c8\u4e0d\u63a8\u8350"]}, "options": {"cutout": "60%", "plugins": {"legend": {"labels": {"color": "#8b949e"}}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u60c5\u611f\u5206\u5e03"}}, "responsive": true}, "type": "doughnut"}, "id": "dashboardChart0", "title": "\u60c5\u611f\u5206\u5e03", "type": "donut"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d29922"], "borderColor": "transparent", "borderWidth": 0, "data": [77], "label": "\u4f7f\u7528\u573a\u666f\u5206\u5e03"}], "labels": ["\u5bb6\u7528"]}, "options": {"plugins": {"legend": {"labels": {"color": "#8b949e"}}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u4f7f\u7528\u573a\u666f\u5206\u5e03"}}, "responsive": true}, "type": "bar"}, "id": "dashboardChart1", "title": "\u4f7f\u7528\u573a\u666f\u5206\u5e03", "type": "bar"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d29922", "#79c0ff", "#7ee787"], "borderColor": "transparent", "borderWidth": 0, "data": [39, 24, 14], "label": "\u529f\u80fd\u6ee1\u610f\u5ea6\u5206\u5e03"}], "labels": ["\u8d85\u51fa\u9884\u671f", "\u7b26\u5408\u9884\u671f", "\u4f4e\u4e8e\u9884\u671f"]}, "options": {"indexAxis": "y", "plugins": {"legend": {"labels": {"color": "#8b949e"}}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u529f\u80fd\u6ee1\u610f\u5ea6\u5206\u5e03"}}, "responsive": true}, "type": "bar"}, "id": "dashboardChart2", "title": "\u529f\u80fd\u6ee1\u610f\u5ea6\u5206\u5e03", "type": "bar"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d4a73a", "#5f9a4e"], "borderColor": "transparent", "borderWidth": 0, "data": [8, 4], "label": "\u4ef7\u683c\u611f\u77e5"}], "labels": ["\u8d85\u503c", "\u504f\u8d35"]}, "options": {"maintainAspectRatio": false, "plugins": {"legend": {"display": false}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u4ef7\u683c\u611f\u77e5"}}, "responsive": true, "scales": {"x": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e"}}, "y": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e", "precision": 0}}}}, "type": "bar"}, "id": "dashboardChart3", "title": "\u4ef7\u683c\u611f\u77e5", "type": "bar"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d4a73a", "#5f9a4e", "#c94444"], "borderColor": "transparent", "borderWidth": 0, "data": [34, 8, 3], "label": "\u6613\u7528\u6027"}], "labels": ["\u7b80\u5355", "\u9002\u4e2d", "\u56f0\u96be"]}, "options": {"maintainAspectRatio": false, "plugins": {"legend": {"display": false}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u6613\u7528\u6027"}}, "responsive": true, "scales": {"x": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e"}}, "y": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e", "precision": 0}}}}, "type": "bar"}, "id": "dashboardChart4", "title": "\u6613\u7528\u6027", "type": "bar"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d4a73a", "#5f9a4e"], "borderColor": "transparent", "borderWidth": 0, "data": [18, 4], "label": "\u5916\u89c2\u8bbe\u8ba1"}], "labels": ["\u6ee1\u610f", "\u4e0d\u6ee1\u610f"]}, "options": {"maintainAspectRatio": false, "plugins": {"legend": {"display": false}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u5916\u89c2\u8bbe\u8ba1"}}, "responsive": true, "scales": {"x": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e"}}, "y": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e", "precision": 0}}}}, "type": "bar"}, "id": "dashboardChart5", "title": "\u5916\u89c2\u8bbe\u8ba1", "type": "bar"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d4a73a", "#5f9a4e", "#c94444"], "borderColor": "transparent", "borderWidth": 0, "data": [13, 10, 3], "label": "\u505a\u5de5"}], "labels": ["\u7cbe\u7ec6", "\u7c97\u7cd9", "\u4e00\u822c"]}, "options": {"indexAxis": "y", "maintainAspectRatio": false, "plugins": {"legend": {"display": false}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u505a\u5de5"}}, "responsive": true, "scales": {"x": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e"}}, "y": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e", "precision": 0}}}}, "type": "bar"}, "id": "dashboardChart6", "title": "\u505a\u5de5", "type": "bar"}, {"config": {"data": {"datasets": [{"backgroundColor": ["#d4a73a", "#5f9a4e", "#c94444"], "borderColor": "transparent", "borderWidth": 0, "data": [10, 9, 1], "label": "\u8010\u7528\u6027"}], "labels": ["\u8010\u7528", "\u6613\u574f", "\u4e00\u822c"]}, "options": {"indexAxis": "y", "maintainAspectRatio": false, "plugins": {"legend": {"display": false}, "title": {"color": "#f0f6fc", "display": true, "font": {"size": 16}, "text": "\u8010\u7528\u6027"}}, "responsive": true, "scales": {"x": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e"}}, "y": {"grid": {"color": "rgba(255,255,255,0.05)"}, "ticks": {"color": "#8b949e", "precision": 0}}}}, "type": "bar"}, "id": "dashboardChart7", "title": "\u8010\u7528\u6027", "type": "bar"}];
+            dashboardCharts.forEach(function(item) {
+                var canvas = document.getElementById(item.id);
+                if (!canvas || !item.config) return;
+
+                item.config.options = item.config.options || {};
+                item.config.options.responsive = true;
+                item.config.options.maintainAspectRatio = false;
+
+                item.config.options.plugins = item.config.options.plugins || {};
+                item.config.options.plugins.legend = item.config.options.plugins.legend || {};
+                item.config.options.plugins.legend.labels = Object.assign(
+                    { color: ct.legendColor || '#9a9186', boxWidth: 10, padding: 14, font: { family: ct.legendFont || "monospace", size: 11 } },
+                    item.config.options.plugins.legend.labels || {}
+                );
+                item.config.options.plugins.tooltip = Object.assign(
+                    {
+                        backgroundColor: ct.tooltipBg || 'rgba(17,17,17,0.96)',
+                        titleColor: ct.tooltipTitleColor || '#d4a73a',
+                        titleFont: { family: ct.tooltipTitleFont || "monospace", size: 12 },
+                        bodyColor: ct.tooltipBodyColor || '#ece5d8',
+                        bodyFont: { family: ct.tooltipBodyFont || "sans-serif", size: 13 },
+                        borderColor: ct.tooltipBorderColor || 'rgba(212,167,58,0.3)',
+                        borderWidth: 1,
+                        padding: 10,
+                        cornerRadius: 4
+                    },
+                    item.config.options.plugins.tooltip || {}
+                );
+
+                item.config.options.scales = item.config.options.scales || {};
+                ['x', 'y'].forEach(function(axis) {
+                    if (item.config.options.scales[axis]) {
+                        item.config.options.scales[axis].ticks = Object.assign(
+                            { color: ct.tickColor || '#6b6560', font: { family: ct.tickFont || "monospace", size: 11 } },
+                            item.config.options.scales[axis].ticks || {}
+                        );
+                        item.config.options.scales[axis].grid = Object.assign(
+                            { color: ct.gridColor || 'rgba(255,255,255,0.04)' },
+                            item.config.options.scales[axis].grid || {}
+                        );
+                    }
+                });
+
+                // 注入主题色板：为没有指定颜色的 dataset 自动分配主题色
+                var palette = ct.palette || ['#d4a73a', '#5f9a4e', '#c94444', '#6a9bc7', '#c4883a', '#8a8278', '#a33030'];
+                if (item.config.data && item.config.data.datasets) {
+                    item.config.data.datasets.forEach(function(ds, di) {
+                        if (!ds.backgroundColor && !ds.borderColor) {
+                            ds.backgroundColor = palette[di % palette.length];
+                            ds.borderColor = palette[di % palette.length];
+                        } else if (ds.backgroundColor && typeof ds.backgroundColor === 'string' && ds.backgroundColor === 'gray') {
+                            ds.backgroundColor = palette[di % palette.length];
+                        }
+                    });
+                }
+
+                new Chart(canvas, item.config);
+            });
+        });
+    </script>
+</body>
+</html>
